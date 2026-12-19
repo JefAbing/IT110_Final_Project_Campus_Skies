@@ -1,25 +1,26 @@
 import { useState } from 'react';
-import { Head, Link, usePage } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 
 const SOURCE_META = {
   live: {
     label: 'Live Feed',
     badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-300',
   },
-  cached: {
+  cache: {
     label: 'Cached',
     badgeClass: 'bg-amber-100 text-amber-900 border-amber-300',
   },
-  fallback: {
-    label: 'Fallback',
+  stale: {
+    label: 'Last available forecast',
+    badgeClass: 'bg-amber-100 text-amber-900 border-amber-300',
+  },
+  demo: {
+    label: 'Demo weather',
     badgeClass: 'bg-rose-100 text-rose-900 border-rose-300',
   },
 };
 
-export default function Welcome({ forecast }) {
-  const { auth } = usePage().props;
-  const user = auth?.user ?? null;
-
+export default function Welcome({ forecast, auth }) {
   const sections = forecast?.sections ?? [];
   const firstSlot =
     sections.flatMap((section) => section?.slots ?? [])[0] ?? null;
@@ -31,7 +32,7 @@ export default function Welcome({ forecast }) {
     badgeClass: 'bg-slate-100 text-slate-800 border-slate-300',
   };
 
-  const dashboardHref = selectedTime
+  const dashboardHref = selectedTime && forecast?.version
     ? `/dashboard?time=${encodeURIComponent(selectedTime)}&version=${encodeURIComponent(forecast?.version ?? '')}`
     : '/dashboard';
 
@@ -50,46 +51,18 @@ export default function Welcome({ forecast }) {
               <h1 className="text-xl font-bold">Campus Forecast Story</h1>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-3">
               <span
                 className={`rounded-full border px-3 py-1 text-xs font-semibold ${meta.badgeClass}`}
               >
                 {meta.label}
               </span>
-
-              {user ? (
-                <>
-                  <Link
-                    href={dashboardHref}
-                    className="rounded-lg bg-amber-400 px-3.5 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-300"
-                  >
-                    Notes Dashboard
-                  </Link>
-                  <Link
-                    href="/logout"
-                    method="post"
-                    as="button"
-                    className="rounded-lg border border-emerald-200/40 bg-emerald-900/40 px-3.5 py-2 text-sm font-semibold text-white hover:bg-emerald-900/70"
-                  >
-                    Log out
-                  </Link>
-                </>
-              ) : (
-                <>
-                  <Link
-                    href="/login"
-                    className="rounded-lg border border-emerald-200/40 px-3.5 py-2 text-sm font-semibold text-white hover:bg-emerald-900/60"
-                  >
-                    Log in
-                  </Link>
-                  <Link
-                    href="/register"
-                    className="rounded-lg bg-amber-400 px-3.5 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-300"
-                  >
-                    Register
-                  </Link>
-                </>
-              )}
+              <Link
+                href={dashboardHref}
+                className="rounded-lg bg-amber-400 px-3.5 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-300"
+              >
+                {auth.user ? 'Notes Dashboard' : 'Sign in for notes'}
+              </Link>
             </div>
           </div>
         </header>
@@ -102,8 +75,8 @@ export default function Welcome({ forecast }) {
                 Date: {forecast?.date ?? '—'}
               </p>
               <p className="text-xs text-slate-500">
-                Timezone: {forecast?.timezone ?? 'Asia/Manila'} • Fetched:{' '}
-                {forecast?.fetched_at ?? '—'}
+                {forecast.timezone}
+                {forecast.fetched_at && ` • Updated ${forecast.fetched_at.slice(11, 16)}`}
               </p>
             </div>
 
@@ -142,7 +115,9 @@ export default function Welcome({ forecast }) {
             </div>
           </section>
 
-          {/* Sections & Hourly Slots */}
+          <p className="text-sm text-slate-700">
+            Select an hour, then open your notes to save a plan for that forecast.
+          </p>
           {sections.length === 0 ? (
             <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
               No forecast sections available for this day.
@@ -164,6 +139,7 @@ export default function Welcome({ forecast }) {
                       <button
                         key={slot?.time ?? idx}
                         type="button"
+                        aria-pressed={isSelected}
                         onClick={() => setSelectedTime(slot?.time ?? '')}
                         className={`rounded-lg border p-3.5 text-left transition ${
                           isSelected
@@ -173,19 +149,15 @@ export default function Welcome({ forecast }) {
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-sm font-bold text-slate-900">
-                            {slot?.time ?? '—'}
+                            <time dateTime={slot.time}>{slot.time.slice(11, 16)}</time>
                           </span>
-                          {slot?.temp !== undefined && (
-                            <span className="text-sm font-semibold text-[#0f4c3a]">
-                              {slot.temp}°C
-                            </span>
-                          )}
+                          <span className="text-sm font-semibold text-[#0f4c3a]">
+                            {slot.temperature_c}°C
+                          </span>
                         </div>
-                        {slot?.summary && (
-                          <p className="mt-1 text-xs text-slate-600">
-                            {slot.summary}
-                          </p>
-                        )}
+                        <p className="mt-1 text-xs text-slate-600">
+                          {slot.rain_pct}% chance of rain
+                        </p>
                       </button>
                     );
                   })}
@@ -193,6 +165,18 @@ export default function Welcome({ forecast }) {
               </section>
             ))
           )}
+          <footer className="flex flex-wrap items-center justify-between gap-3 text-sm text-slate-600">
+            {forecast.source === 'demo' ? (
+              <span>Sample values for demonstration only.</span>
+            ) : (
+              <a href="https://open-meteo.com/" className="underline">Weather data by Open-Meteo</a>
+            )}
+            {selectedTime && (
+              <Link href={dashboardHref} className="rounded-lg bg-[#0f4c3a] px-4 py-2 font-semibold text-white hover:bg-emerald-900">
+                Add a note for {selectedTime.slice(11, 16)}
+              </Link>
+            )}
+          </footer>
         </main>
       </div>
     </>
