@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 
 const SOURCE_META = {
   live: {
@@ -17,6 +17,9 @@ const SOURCE_META = {
 };
 
 export default function Welcome({ forecast }) {
+  const { auth } = usePage().props;
+  const user = auth?.user ?? null;
+
   const sections = forecast?.sections ?? [];
   const firstSlot =
     sections.flatMap((section) => section?.slots ?? [])[0] ?? null;
@@ -47,18 +50,46 @@ export default function Welcome({ forecast }) {
               <h1 className="text-xl font-bold">Campus Forecast Story</h1>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <span
                 className={`rounded-full border px-3 py-1 text-xs font-semibold ${meta.badgeClass}`}
               >
                 {meta.label}
               </span>
-              <Link
-                href={dashboardHref}
-                className="rounded-lg bg-amber-400 px-3.5 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-300"
-              >
-                Notes Dashboard
-              </Link>
+
+              {user ? (
+                <>
+                  <Link
+                    href={dashboardHref}
+                    className="rounded-lg bg-amber-400 px-3.5 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-300"
+                  >
+                    Notes Dashboard
+                  </Link>
+                  <Link
+                    href="/logout"
+                    method="post"
+                    as="button"
+                    className="rounded-lg border border-emerald-200/40 bg-emerald-900/40 px-3.5 py-2 text-sm font-semibold text-white hover:bg-emerald-900/70"
+                  >
+                    Log out
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link
+                    href="/login"
+                    className="rounded-lg border border-emerald-200/40 px-3.5 py-2 text-sm font-semibold text-white hover:bg-emerald-900/60"
+                  >
+                    Log in
+                  </Link>
+                  <Link
+                    href="/register"
+                    className="rounded-lg bg-amber-400 px-3.5 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-300"
+                  >
+                    Register
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         </header>

@@ -83,12 +83,22 @@ export default function Dashboard({ notes, forecastVersion = '' }) {
               <h1 className="text-xl font-bold">Forecast Notes Dashboard</h1>
             </div>
 
-            <Link
-              href="/"
-              className="rounded-lg bg-amber-400 px-3.5 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-300"
-            >
-              Back to Forecast
-            </Link>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Link
+                href="/"
+                className="rounded-lg bg-amber-400 px-3.5 py-2 text-sm font-semibold text-slate-950 hover:bg-amber-300"
+              >
+                Back to Forecast
+              </Link>
+              <Link
+                href="/logout"
+                method="post"
+                as="button"
+                className="rounded-lg border border-emerald-200/40 bg-emerald-900/40 px-3.5 py-2 text-sm font-semibold text-white hover:bg-emerald-900/70"
+              >
+                Log out
+              </Link>
+            </div>
           </div>
         </header>
 
