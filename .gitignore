@@ -1,0 +1,8 @@
+/node_modules/
+/public/build/
+/public/hot
+/public/storage
+.env
+.env.*
+!.env.example
+*.log
