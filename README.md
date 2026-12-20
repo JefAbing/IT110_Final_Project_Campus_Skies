@@ -280,9 +280,7 @@ Weather data by Open-Meteo, licensed under Creative Commons Attribution 4.0 Inte
 
 ## AI Assistance Disclosure
 
-ChatGPT was used to assist with drafting and organizing project documentation, including the README and explanations of project features.
-
-The group should also disclose any other AI tools, templates, or external code used during development and identify the changes and verification performed by the members.
+ChatGPT was used as a supporting tool during the development of Campus Skies. It helped the group understand Laravel commands, clarify programming concepts, troubleshoot development-related questions, and improve parts of the project. All suggestions were reviewed by the group, and the implementation and testing were carried out by the members.
 
 ---
 
