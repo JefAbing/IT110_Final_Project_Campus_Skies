@@ -92,8 +92,6 @@ Campus Skies/
 └── README.md
 ```
 
-*Note: This structure shows the important project files. Other Laravel framework files and folders are omitted for readability.*
-
 ## System Requirements
 
 Before installing and running the project, make sure the following are installed:
