@@ -211,9 +211,9 @@ Record the actual test results after executing the command.
 
 | Member | Responsibility |
 |---|---|
-| Member 1 | Backend Development |
-| Member 2 | Frontend Development |
-| Member 3 | Project Management, Quality Assurance, Documentation, and Styling Review |
+| Barcelona | Backend Development |
+| Empang | Frontend Development |
+| Abing | Project Management, Quality Assurance, Documentation, and Styling Review |
 
 Replace these labels with the actual names and confirmed contributions of the group members.
 
