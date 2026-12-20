@@ -111,7 +111,7 @@ Open your terminal and run:
 
 ```bash
 git clone https://github.com/JefAbing/IT110_Final_Project_Campus_Skies.git
-cd Campus-Skies
+cd IT110_Final_Project_Campus_Skies
 ```
 
 Make sure the folder name matches the folder created after cloning the repository.
@@ -152,9 +152,9 @@ Example:
 DB_CONNECTION=pgsql
 DB_HOST=127.0.0.1
 DB_PORT=5432
-DB_DATABASE=campus_skies
-DB_USERNAME=your_database_username
-DB_PASSWORD=your_database_password
+DB_DATABASE=Campus Skies
+DB_USERNAME=(your_database_username)
+DB_PASSWORD=(your_database_password)
 ```
 
 Replace the username and password with your actual PostgreSQL credentials.
